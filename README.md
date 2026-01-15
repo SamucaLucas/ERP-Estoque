@@ -84,14 +84,14 @@ API_FINANCEIRO_URL=http://localhost:8002
 
 ### Passo 4: Executar
 
-
+```bash
 # Baixar dependências
 go mod tidy
 
 # Rodar o servidor
 go run main.go
 
-
+```
 
 Acesse no navegador: `http://localhost:8080`
 
@@ -109,7 +109,7 @@ Este módulo expõe rotas para serem consumidas pelo **Time de Vendas**:
 
 ### Exemplo de Payload (Baixa de Estoque)
 
-json
+```json
 {
   "produto_id": 1,
   "quantidade": -5,
@@ -117,7 +117,7 @@ json
   "motivo": "Venda PDV #1023"
 }
 
-
+```
 
 ---
 
@@ -125,7 +125,7 @@ json
 
 O código segue uma arquitetura limpa e modular:
 
-
+```text
 /sistema-estoque
 |-- /config       # Conexão com Banco de Dados
 |-- /controllers  # Lógica de controle (Handlers HTTP)
@@ -136,7 +136,7 @@ O código segue uma arquitetura limpa e modular:
 |-- /templates    # Arquivos HTML
 |-- main.go       # Ponto de entrada
 
-
+```
 
 ---
 
