@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>ERP Grupo | Nova Compra</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="text-center mb-4">
+            <h4><i class="fas fa-boxes"></i> ERP</h4>
+            <small class="text-muted">Módulo Estoque</small>
+        </div>
+        <a href="/"><i class="fas fa-chart-line"></i> Dashboard</a>
+        <a href="/produtos-view"><i class="fas fa-box-open"></i> Produtos</a>
+        <a href="/compras-view" class="active"><i class="fas fa-shopping-cart"></i> Compras</a>
+        <a href="/movimentacoes-view"><i class="fas fa-history"></i> Movimentações</a>
+    </div>
+
+    <div class="main-content">
+        <h2><i class="fas fa-cart-plus"></i> Entrada de Nota Fiscal</h2>
+        <hr>
+
+        <div class="row">
+            <div class="col-md-5">
+                <div class="card p-4">
+                    <h5>1. Dados do Fornecedor</h5>
+                    <div class="mb-3">
+                        <label>ID do Fornecedor (Python)</label>
+                        <input type="number" id="fornecedor_id" class="form-control" placeholder="Ex: 1" value="1">
+                        <small class="text-muted">Simulando integração com Módulo de Cadastros</small>
+                    </div>
+
+                    <h5 class="mt-4">2. Adicionar Produto</h5>
+                    <div class="mb-3">
+                        <label>Produto</label>
+                        <select id="selectProduto" class="form-select">
+                            <option value="">Carregando produtos...</option>
+                        </select>
+                    </div>
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label>Quantidade</label>
+                            <input type="number" id="qtd" class="form-control" value="1" min="1">
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label>Custo Unit. (R$)</label>
+                            <input type="number" id="custo" class="form-control" placeholder="0.00">
+                        </div>
+                    </div>
+                    <button class="btn btn-success w-100" onclick="adicionarAoCarrinho()">
+                        <i class="fas fa-plus"></i> Adicionar Item
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-md-7">
+                <div class="card p-4">
+                    <div class="d-flex justify-content-between">
+                        <h5>Resumo do Pedido</h5>
+                        <h4 class="text-primary fw-bold" id="totalPedido">R$ 0,00</h4>
+                    </div>
+                    
+                    <div class="table-responsive mt-3" style="max-height: 400px; overflow-y: auto;">
+                        <table class="table table-sm table-striped">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Produto</th>
+                                    <th>Qtd</th>
+                                    <th>Unit.</th>
+                                    <th>Total</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelaItens">
+                                </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-4 d-grid gap-2">
+                        <button class="btn btn-primary btn-lg" onclick="finalizarCompra()">
+                            <i class="fas fa-check-circle"></i> Gerar Pedido de Compra
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/compras.js"></script>
+</body>
+</html>

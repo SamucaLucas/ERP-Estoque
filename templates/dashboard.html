@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP | Gestão de Estoque</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="text-center mb-4">
+            <h4><i class="fas fa-boxes"></i> ERP</h4>
+            <small class="text-muted">Módulo Estoque</small>
+        </div>
+        <a href="/" class="active"><i class="fas fa-chart-line"></i> Dashboard</a>
+        <a href="/produtos-view"><i class="fas fa-box-open"></i> Produtos</a>
+        <a href="/compras-view"><i class="fas fa-shopping-cart"></i> Compras</a>
+        <a href="/movimentacoes-view"><i class="fas fa-history"></i> Movimentações</a>
+    </div>
+
+    <div class="main-content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Visão Geral</h2>
+        </div>
+
+        <div class="row g-4 mb-4">
+            
+            <div class="col-md-3">
+                <div class="card card-kpi p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Patrimônio Total</p>
+                            <h4 class="fw-bold mb-0" id="valPatrimonio">R$ ...</h4>
+                        </div>
+                        <div class="icon-box bg-gradient-success">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card card-kpi p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Qtd. em Estoque</p>
+                            <h4 class="fw-bold mb-0" id="valEstoque">...</h4>
+                        </div>
+                        <div class="icon-box bg-gradient-primary">
+                            <i class="fas fa-cubes"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card card-kpi p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Produtos Ativos</p>
+                            <h4 class="fw-bold mb-0" id="valProdutos">...</h4>
+                        </div>
+                        <div class="icon-box bg-gradient-info">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card card-kpi p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted mb-1">Estoque Crítico</p>
+                            <h4 class="fw-bold mb-0 text-danger" id="valAlerta">...</h4>
+                        </div>
+                        <div class="icon-box bg-gradient-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-kpi p-4">
+            <h5><i class="fas fa-chart-area"></i> Movimentação Recente</h5>
+            <div style="position: relative; height: 300px; width: 100%;">
+    <canvas id="meuGraficoEstoque"></canvas>
+</div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
