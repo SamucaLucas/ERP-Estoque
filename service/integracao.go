@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"os"
 	"time"
 )
 
@@ -16,10 +17,16 @@ type FornecedorDTO struct {
 
 // ValidarFornecedor chama a API do Python (simulada na porta 8000)
 func ValidarFornecedor(id uint) (*FornecedorDTO, error) {
-	// 1. Define onde o Python vai estar rodando
-	// No futuro, isso virá de uma variável de ambiente (ex: http://sistema-cadastros:8000)
-	url := fmt.Sprintf("http://localhost:8001/api/fornecedores/%d", id)
+	// 1. Pega a URL do .env
+	baseURL := os.Getenv("API_CADASTRO_URL")
 
+	// Se esqueceu de configurar, usa o padrão local
+	if baseURL == "" {
+		baseURL = "http://localhost:8001"
+	}
+
+	// Monta a URL final usando a variável
+	url := fmt.Sprintf("%s/api/fornecedores/%d", baseURL, id)
 	// 2. Cria um cliente HTTP com Timeout (para não travar o Go se o Python cair)
 	cliente := http.Client{
 		Timeout: 5 * time.Second,

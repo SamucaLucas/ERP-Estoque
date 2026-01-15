@@ -3,6 +3,7 @@ package config
 import (
 	"fmt"
 	"log"
+	"os"
 
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
@@ -11,18 +12,33 @@ import (
 var DB *gorm.DB
 
 func ConnectDatabase() {
-	// 1. Configuração da String de Conexão (DSN)
-	// Note que tirei o 'search_path=estoque' e mudei o dbname para ERP_Estoque
-	dsn := "host=localhost user=samucael password=2784 dbname=ERP_Estoque port=5432 sslmode=disable TimeZone=America/Sao_Paulo"
+	// Lê as configurações do arquivo .env
+	host := os.Getenv("DB_HOST")
+	user := os.Getenv("DB_USER")
+	password := os.Getenv("DB_PASSWORD")
+	dbname := os.Getenv("DB_NAME")
+	port := os.Getenv("DB_PORT")
 
-	var err error
-
-	// 2. Conectando (Sem configuração de prefixo de tabela, vai usar o padrão 'public')
-	DB, err = gorm.Open(postgres.Open(dsn), &gorm.Config{})
-
-	if err != nil {
-		log.Fatal("❌ Erro: Não foi possível conectar ao banco ERP_Estoque. Verifique se ele existe e se a senha está certa.\nErro:", err)
+	// Previne erro bobo: Se o .env estiver vazio, define um padrão para não quebrar
+	if host == "" {
+		host = "localhost"
+	}
+	if user == "" {
+		user = "postgres"
+	}
+	if port == "" {
+		port = "5432"
 	}
 
-	fmt.Println("✅ Conectado ao banco ERP_Estoque com sucesso!")
+	// Monta a string de conexão segura
+	dsn := fmt.Sprintf("host=%s user=%s password=%s dbname=%s port=%s sslmode=disable", host, user, password, dbname, port)
+
+	database, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
+
+	if err != nil {
+		log.Fatal("❌ Falha ao conectar no banco de dados: ", err)
+	}
+
+	DB = database
+	fmt.Println("✅ Banco de Dados conectado com sucesso!")
 }

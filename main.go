@@ -4,11 +4,18 @@ import (
 	"ERP-Estoque/config"
 	"ERP-Estoque/models"
 	"ERP-Estoque/routers"
+	"log"
 
 	"github.com/gin-gonic/gin"
+	"github.com/joho/godotenv"
 )
 
 func main() {
+
+	if err := godotenv.Load(); err != nil {
+		log.Println("Aviso: Arquivo .env não encontrado. Usando variáveis de ambiente do sistema.")
+	}
+	
 	// 1. Conecta no Banco
 	config.ConnectDatabase()
 
